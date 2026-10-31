@@ -10,7 +10,7 @@ copy as your desktop picture. The menu bar turns black, its text turns white, an
 
 - **Dynamic wallpapers** keep every frame and their time-of-day or light/dark schedule.
 - **Every display and Space**: each screen gets a copy at its own resolution, or only the built-in display if you prefer.
-- **Rounded corners** under the menu bar, small, medium or large.
+- **Rounded corners** under the menu bar and at the bottom of the screen, small, medium or large.
 - **Watches in the background**: change your wallpaper and the bar is redone within about two seconds.
 - **Rotation**: macOS can't shuffle under the black bar, so Notched rotates a folder itself (and takes over a shuffle folder you already set).
 - **Undo**: switch it off and your original comes back. Other Spaces get theirs back the next time you visit them.

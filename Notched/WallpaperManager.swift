@@ -249,7 +249,7 @@ final class WallpaperManager {
         let radius = defaults.bool(forKey: Pref.corners) ? Int((preset * scale).rounded()) : 0
         let dynamic = defaults.bool(forKey: Pref.dynamic)
         // Stable across launches (Swift's Hasher isn't) and different whenever the copy would come out different.
-        let key = ["v1", original.url.path, "\(values.contentModificationDate?.timeIntervalSince1970 ?? 0)", "\(values.fileSize ?? 0)",
+        let key = ["v2", original.url.path, "\(values.contentModificationDate?.timeIntervalSince1970 ?? 0)", "\(values.fileSize ?? 0)",
                    "\(width)x\(height)", "\(bar)", "\(radius)", "\(dynamic)", "\(original.scaling)", "\(original.clipping)", "\(original.fill ?? [])"]
         let name = SHA256.hash(data: Data(key.joined(separator: "|").utf8)).prefix(10).map { String(format: "%02x", $0) }.joined()
         return RenderJob(source: original.url, output: Self.folder.appendingPathComponent(name + ".heic"), width: width, height: height,

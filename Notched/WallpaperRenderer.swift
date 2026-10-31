@@ -10,7 +10,7 @@ struct RenderJob: Sendable, Equatable {
     var width: Int          // canvas in pixels: the screen's frame × backing scale
     var height: Int
     var bar: Int            // the black band the menu bar sits on, in pixels
-    var radius: Int         // top-corner fillets under the band, in pixels (0 = square)
+    var radius: Int         // fillets at all four screen corners, in pixels (0 = square)
     var scaling: Int        // NSImageScaling raw value from the original desktop options
     var clipping: Bool      // original "allow clipping": fill the screen (true) or fit it (false)
     var fill: [Double]?     // original fill colour, sRGB
@@ -90,18 +90,20 @@ enum WallpaperRenderer {
         context.fill(CGRect(origin: .zero, size: size))
         context.draw(image, in: placement(CGSize(width: image.width, height: image.height), in: size, scaling: job.scaling, clipping: job.clipping))
 
-        // The band, then a concave fillet under each end of it so the desktop reads as having rounded
-        // corners. CoreGraphics is y-up, so `top` is the band's lower edge.
+        // The band, then a concave fillet under each end of it and in both bottom corners of the screen,
+        // so the desktop reads as having rounded corners. CoreGraphics is y-up, so `top` is the band's lower edge.
         let top = size.height - CGFloat(job.bar), r = CGFloat(job.radius), w = size.width
         context.setFillColor(CGColor(gray: 0, alpha: 1))
         context.fill(CGRect(x: 0, y: top, width: w, height: CGFloat(job.bar)))
         if r > 0 {
             let fillets = CGMutablePath()
             for (edge, inward) in [(CGFloat(0), r), (w, w - r)] {
-                fillets.move(to: CGPoint(x: edge, y: top))
-                fillets.addLine(to: CGPoint(x: edge, y: top - r))
-                fillets.addArc(tangent1End: CGPoint(x: edge, y: top), tangent2End: CGPoint(x: inward, y: top), radius: r)
-                fillets.closeSubpath()
+                for (y, away) in [(top, top - r), (CGFloat(0), r)] {
+                    fillets.move(to: CGPoint(x: edge, y: y))
+                    fillets.addLine(to: CGPoint(x: edge, y: away))
+                    fillets.addArc(tangent1End: CGPoint(x: edge, y: y), tangent2End: CGPoint(x: inward, y: y), radius: r)
+                    fillets.closeSubpath()
+                }
             }
             context.addPath(fillets)
             context.fillPath()
@@ -185,6 +187,8 @@ enum SelfTest {
         expect(isBlack(red(200, 8)), "band")
         expect(isBlack(red(3, 23)) && isBlack(red(396, 23)), "corner fillets")
         expect(isPure(red(20, 30), 0), "picture inside the rounded corner")
+        expect(isBlack(red(3, 196)) && isBlack(red(396, 196)), "bottom corner fillets")
+        expect(isPure(red(20, 189), 0) && isPure(red(379, 189), 0), "picture inside the bottom corners")
         expect(isPure(red(200, 120), 0) && isPure(blue(200, 120), 2), "frames kept in order")
 
         // Static mode keeps only the primary frame.

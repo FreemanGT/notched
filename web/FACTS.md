@@ -12,7 +12,7 @@ Source of truth: `Notched/*.swift`, `project.yml`, `README.md`, `site/llms.txt`.
 ## Features (all real — nothing else exists)
 - **Dynamic wallpapers keep moving**: time-of-day and light/dark (HEIC) wallpapers keep every frame and their `apple_desktop` schedule. The first pass takes a few seconds ("Processing dynamic wallpaper… this takes a few seconds."). Toggle: "Use dynamic wallpapers" (on by default).
 - **Every display and Space**: each screen gets its own copy at its own pixel resolution. Option: "Built-in display only". Other Spaces are fixed up when you visit them (public APIs only).
-- **Rounded corners** under the band (concave fillets at each end so the desktop reads as a rounded screen): Small / Medium / Large = **10 / 14 / 20 pt**. On by default, Medium default.
+- **Rounded corners** under the band and at the bottom of the screen (concave fillets in all four corners so the desktop reads as a rounded screen): Small / Medium / Large = **10 / 14 / 20 pt**. On by default, Medium default.
 - **Watches in the background**: polls every **2 seconds**; change your wallpaper and the bar is redone within about two seconds.
 - **Rotation**: macOS can't shuffle wallpapers under the black bar, so Notched rotates a folder itself — every 5 min, 15 min, 30 min, hourly (default) or daily, plus a "Next" button. A shuffle folder already set in System Settings is taken over automatically.
 - **Undo**: switch it off and your original wallpaper comes back. Other Spaces get theirs back the next time you visit them while Notched is running.
@@ -34,7 +34,7 @@ Source of truth: `Notched/*.swift`, `project.yml`, `README.md`, `site/llms.txt`.
   - Divider. "Start at login". "Hide menu bar icon" + caption "Open Notched again to bring it back."
   - Divider. "Check for Updates…" … "v1.0.2" (tertiary) … "Quit".
 - Real renders to pixel-match: `site/assets/popover-light.png`, `site/assets/popover-dark.png` (2x).
-- Renderer geometry (`WallpaperRenderer.swift`): band = full width × menu-bar height, pure black; fillets = concave quarter-circles of radius r hanging under each end of the band.
+- Renderer geometry (`WallpaperRenderer.swift`): band = full width × menu-bar height, pure black; fillets = concave quarter-circles of radius r under each end of the band and in both bottom corners of the screen.
 - App icon art (Liquid Glass): `AppIcon.icon/Assets/hills.svg`, `band.svg`, `menu.svg`; renders in `site/assets/icon-256.png`, `icon-512.png`. These are ours — reuse freely.
 
 ## Privacy (exact)
